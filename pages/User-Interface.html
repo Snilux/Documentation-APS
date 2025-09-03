@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaz de usuario - Documentación Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-dark-text mb-8">Interfaz de usuario</h1>
+
+                <section class="mb-8">
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La documentación de la interfaz de usuario cubre la capa de presentación frontal del sistema de
+                        cotización solar
+                        paneles-solares. Esto incluye plantillas <span class="text-orange-400 font-mono">EJS</span>,
+                        sistema de estilo CSS <span class="text-cyan-400 font-mono">Tailwind</span>, interacciones <span
+                            class="text-yellow-400 font-mono">JavaScript</span> del lado del
+                        cliente y los componentes visuales con los que los usuarios interactúan para generar
+                        cotizaciones de paneles solares
+                        y comunicarse con la empresa.
+                    </p>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        Para obtener información sobre la lógica de negocios subyacente que impulsa los cálculos de la
+                        interfaz de usuario,
+                        consulte Características principales. Para obtener más información sobre el enrutamiento del
+                        lado del servidor que
+                        sirve a estas interfaces, consulte Sistema de enrutamiento.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Información general sobre la arquitectura de
+                        la interfaz de usuario</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La aplicación paneles-solares utiliza una arquitectura renderizada del lado del servidor con
+                        plantillas <span class="text-orange-400 font-mono">EJS</span>, <span
+                            class="text-cyan-400 font-mono">Tailwind
+                            CSS</span> para el estilo y <span class="text-yellow-400 font-mono">JavaScript</span>
+                        vainilla para las interacciones del lado del cliente.
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/UI Architecture Overview.png" alt="Descripción general de la arquitectura de UI"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Estructura de la interfaz de cotización</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La interfaz de cotización es la característica comercial principal, implementada con <span
+                            class="text-yellow-400 font-mono">JavaScript</span> incrustado para
+                        cálculos en tiempo real.
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Quoter Interface Structure.png" alt="Estructura de la interfaz de cotización"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Implementación de diseño responsivo</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema implementa un diseño receptivo a través de los prefijos receptivos de <span
+                            class="text-cyan-400 font-mono">Tailwind</span>
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Responsive Design Implementation.png" alt="Implementación de diseño responsivo"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

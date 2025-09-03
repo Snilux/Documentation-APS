@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y comunicación - Documentación Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-dark-text mb-8">Contacto y comunicación</h1>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Propósito y alcance</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Este documento cubre el sistema de formulario de contacto y la funcionalidad de comunicación por
+                        correo electrónico
+                        dentro de la aplicación paneles-solares. El sistema permite a los posibles clientes enviar
+                        consultas a través de un
+                        formulario web, que luego se procesan y envían por correo electrónico al equipo de ventas. Esto
+                        incluye el manejo de
+                        formularios del lado del cliente, la validación del lado del servidor, la protección contra spam
+                        <span class="text-green-400 font-mono">reCAPTCHA</span> y la
+                        entrega automatizada de correo electrónico.
+                    </p>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        Para obtener información sobre la administración y persistencia de datos de clientes, consulte
+                        <a href="customer-management.html" class="text-blue-400 hover:text-blue-300">Administración de
+                            clientes</a>. Para obtener más información sobre los flujos de trabajo de comunicación
+                        específicos de la oferta,
+                        consulte <a href="quotation-system.html" class="text-blue-400 hover:text-blue-300">Sistema de
+                            cotización solar</a>.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Descripción general del sistema</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema de contacto y comunicación consta de tres componentes principales: manejo de
+                        formularios del lado del
+                        cliente, procesamiento del lado del servidor con validación y protección contra spam, e
+                        infraestructura de entrega
+                        de correo electrónico.
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/System Overview.png" alt="Descripción general del sistema"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Procesamiento de formularios de contacto</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El procesamiento del formulario de contacto comienza con <span
+                            class="text-yellow-400 font-mono">JavaScript</span> del lado del cliente que captura los
+                        eventos de
+                        envío del formulario y realiza la validación inicial antes de enviar datos al servidor.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Controlador de formularios del lado del
+                        cliente</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El script controla el envío de formularios con las siguientes responsabilidades clave:
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Client-Side Form Handler.png"
+                            alt="Controlador de formularios del lado del cliente" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Flujo de procesamiento del lado del servidor
+                    </h2>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Server-Side Processing Flow.png"
+                            alt="Flujo de procesamiento del lado del servidor" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Integración de reCAPTCHA</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema implementa Google <span class="text-green-400 font-mono">reCAPTCHA v2</span> para la
+                        protección contra spam, lo que requiere la generación de tokens del
+                        lado del cliente y la verificación del lado del servidor.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Proceso de verificación de tokens</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El método realiza la verificación de <span class="text-green-400 font-mono">reCAPTCHA</span>:
+                        <span class="text-yellow-400 font-mono">sendEmailindexController</span>
+                    </p>
+                    <ul class="list-disc list-inside text-dark-text-secondary space-y-2 ml-4">
+                        <li>Extracción de tokens: recupera del cuerpo de la solicitud <span
+                                class="text-orange-400 font-mono">g-recaptcha-response</span></li>
+                        <li>Validación de tokens: comprueba la presencia de tokens antes de procesarlos</li>
+                        <li>Verificación del servidor: envía una solicitud POST al punto final de verificación de Google
+                        </li>
+                        <li>Procesamiento de respuestas: valida el resultado de la verificación</li>
+                    </ul>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Sistema de correo electrónico</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema de entrega de correo electrónico utiliza <span
+                            class="text-red-400 font-mono">Nodemailer</span> con Gmail SMTP para enviar correos
+                        electrónicos HTML
+                        formateados profesionalmente al equipo de ventas.
+                    </p>
+                    <h3 class="text-xl font-medium text-dark-text mb-4">Configuración de transporte de correo
+                        electrónico</h3>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La utilidad configura un transportador de <span class="text-red-400 font-mono">Nodemailer</span>
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Email Transport Configuration.png"
+                            alt="Configuración de transporte de correo electrónico" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

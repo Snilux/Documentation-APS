@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de aplicación - Documentación Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-dark-text mb-8">Descripción general de la arquitectura de
+                    aplicaciones</h1>
+
+                <section class="mb-8">
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema paneles-solares sigue una arquitectura tradicional Modelo-Vista-Controlador (MVC)
+                        construida sobre
+                        <span class="text-blue-400 font-mono">Express.js</span>. La aplicación consta de un único
+                        servidor Express que maneja tanto los puntos finales de la API como las
+                        páginas renderizadas del lado del servidor utilizando plantillas <span
+                            class="text-orange-400 font-mono">EJS</span>.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Estructura de la aplicación principal</h2>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Core Application Structure.png" alt="Estructura de la aplicación principal"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Capas de procesamiento de solicitudes</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La aplicación procesa las solicitudes a través de distintas capas, cada una con
+                        responsabilidades específicas:
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Layer Architecture.png" alt="Arquitectura de capas"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Configuración rápida de aplicaciones</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La configuración principal de la aplicación configura el middleware esencial y la configuración
+                        de la aplicación
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Express Application Configuration.png" alt="Configuración de aplicación Express"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Asignación de ruta a controlador</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema de enrutamiento asigna solicitudes HTTP a métodos de controlador específicos a través
+                        de una configuración de enrutador centralizada:
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Route-to-Controller Mapping.png" alt="Mapeo de ruta a controlador"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Arquitectura del controlador</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La clase centraliza toda la lógica de manejo de solicitudes y sigue un patrón claro de método
+                        por ruta
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Controller Method Responsibilities.png"
+                            alt="Responsabilidades de métodos del controlador" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Arquitectura de flujo de solicitudes</h2>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Request Flow Architecture.png" alt="Arquitectura de flujo de solicitudes"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

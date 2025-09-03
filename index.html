@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cotización de Paneles Solares - Documentación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-white mb-8">Visión general</h1>
+
+                <section id="proposito" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Propósito y alcance</h2>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Este documento proporciona una visión general completa del sistema de cotización de paneles
+                            solares <span class="code-highlight">paneles-solares</span>,
+                            una aplicación web desarrollada para Soluciones Tecnológicas que automatiza las cotizaciones
+                            de sistemas de paneles
+                            solares y la gestión de clientes. El sistema permite a los clientes ingresar sus datos de
+                            consumo eléctrico y
+                            recibir estimaciones de costos automatizadas para instalaciones de paneles solares, mientras
+                            maneja reglas
+                            comerciales complejas y persistencia de datos de clientes.
+                        </p>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Para obtener información detallada sobre subsistemas específicos, consulte <span
+                                class="text-blue-400 underline">Arquitectura del sistema</span> para obtener
+                            detalles de implementación técnica, <span class="text-blue-400 underline">Características
+                                principales</span> para la funcionalidad empresarial e <span
+                                class="text-blue-400 underline">Interfaz de
+                                usuario</span> para componentes de frontend.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="arquitectura" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Arquitectura técnica</h2>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            El sistema sigue un patrón <span class="code-highlight mvc">MVC
+                                (Model-View-Controller)</span> tradicional implementado con <span
+                                class="code-highlight nodejs">Node.js</span> y <span
+                                class="code-highlight express">Express</span>:
+                        </p>
+
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 mb-6">
+                            <img src="/img/Technical Architecture.png" alt="Arquitectura Técnica"
+                                class="w-full max-w-2xl mx-auto rounded-lg">
+                        </div>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Flujo de aplicación principal: el servidor <span
+                                class="code-highlight express">Express</span> configura middleware y enruta las
+                            solicitudes a través de controladores, que
+                            coordinan entre los modelos de datos y la representación de vistas.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="motor-cotizacion" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Componentes clave y lógica empresarial</h2>
+
+                    <h3 class="text-xl font-medium text-white mb-4">Motor de cotización solar</h3>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            La lógica empresarial central se centra en el método <span
+                                class="code-highlight javascript">calculateQuote</span> en <span
+                                class="code-highlight">indexController</span>, que implementa sofisticados algoritmos de
+                            dimensionamiento
+                            del sistema solar.
+                        </p>
+
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 mb-6">
+                            <img src="/img/Key Components and Business Logic.png"
+                                alt="Componentes Clave y Lógica de Negocio" class="w-full max-w-2xl mx-auto rounded-lg">
+                        </div>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Lógica empresarial compleja: Las líneas 65-177 implementan cálculos de recuento de paneles
+                            utilizando fórmulas de
+                            producción solar, coincidencia de capacidad del inversor y reglas de tamaño de tuberías
+                            basadas en la escala del
+                            sistema <span class="code-highlight javascript">indexController.calculateQuote</span>.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="gestion-clientes" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Flujo de trabajo de gestión de datos de clientes
+                    </h2>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-6">El sistema implementa un proceso integral de
+                            gestión del ciclo de vida del cliente:</p>
+
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 mb-6">
+                            <img src="/img/Customer Data Management Workflow.png"
+                                alt="Flujo de Gestión de Datos de Clientes" class="w-full max-w-2xl mx-auto rounded-lg">
+                        </div>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Deduplicación de clientes: el sistema comprueba si hay clientes existentes por correo
+                            electrónico antes de crear
+                            nuevos registros, lo que evita la duplicación de datos mediante <span
+                                class="code-highlight javascript">CostumerModel.findCostumerByEmail()</span>.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="arquitectura-frontend" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Arquitectura Frontend y Experiencia de Usuario
+                    </h2>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            La interfaz de usuario está construida con plantillas <span
+                                class="code-highlight ejs">EJS</span> y mejorada con <span
+                                class="code-highlight javascript">JavaScript</span> moderno:
+                        </p>
+
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 mb-6">
+                            <img src="/img/Frontend Architecture and User Experience.png"
+                                alt="Arquitectura Frontend y Experiencia de Usuario"
+                                class="w-full max-w-2xl mx-auto rounded-lg">
+                        </div>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Interfaz de cotización interactiva: la plantilla implementa actualizaciones de cálculo en
+                            tiempo real a través de
+                            detectores de eventos de <span class="code-highlight javascript">JavaScript</span> en las
+                            entradas de formularios, lo que proporciona comentarios inmediatos sobre
+                            los cambios de configuración del sistema.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="integraciones" class="mb-12">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Persistencia de datos e integraciones externas
+                    </h2>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+                        <p class="text-gray-300 leading-relaxed mb-6">El sistema integra múltiples servicios externos y
+                            capas de persistencia de datos:</p>
+
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 mb-6">
+                            <img src="/img/Data Persistence and External Integrations.png"
+                                alt="Persistencia de Datos e Integraciones Externas"
+                                class="w-full max-w-2xl mx-auto rounded-lg">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

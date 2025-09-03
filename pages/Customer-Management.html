@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de clientes - Documentación Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-dark-text mb-8">Gestión de clientes</h1>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Propósito y alcance</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Este documento cubre el subsistema de gestión de clientes dentro de la aplicación
+                        paneles-solares. El sistema maneja
+                        la recopilación, validación y persistencia de datos de clientes en el contexto de cotizaciones
+                        de paneles solares y
+                        consultas generales de contacto. La gestión de clientes está estrechamente integrada con el
+                        proceso de cotización,
+                        donde los clientes se registran automáticamente al guardar las cotizaciones.
+                    </p>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        Para obtener información sobre el sistema de cálculo de cotizaciones más amplio, consulte <a
+                            href="quotation-system.html" class="text-blue-400 hover:text-blue-300">Sistema de cotización
+                            solar</a>. Para obtener más información sobre la funcionalidad del correo electrónico del
+                        formulario de contacto, consulte <a href="contact-communication.html"
+                            class="text-blue-400 hover:text-blue-300">Contacto y comunicación</a>.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Modelo de datos de clientes</h2>
+                    <h3 class="text-xl font-medium text-dark-text mb-4">Flujo de datos del cliente</h3>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Customer Data Flow.png" alt="Flujo de datos del cliente"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Operaciones de persistencia del cliente</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        La clase administra todas las operaciones de base de datos para los datos de los clientes
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Esquema de base de datos</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Los datos del cliente se almacenan en la tabla con la siguiente estructura:
+                    </p>
+                    <ul class="list-disc list-inside text-dark-text-secondary space-y-2 ml-4">
+                        <li><span class="text-orange-400 font-mono">nombre</span> - Nombre del cliente</li>
+                        <li><span class="text-orange-400 font-mono">email</span> - Dirección de correo electrónico
+                            (utilizada como identificador único)</li>
+                        <li><span class="text-orange-400 font-mono">telefono</span> - Número de teléfono (limpio de no
+                            dígitos)</li>
+                        <li><span class="text-orange-400 font-mono">direccion</span> - Dirección física</li>
+                    </ul>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Operaciones principales</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Operaciones del modelo de cliente
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Customer Model Operations.png" alt="Operaciones del modelo de cliente"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Ciclo de vida del cliente en el proceso de
+                        cotización</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El registro del cliente se produce automáticamente durante el proceso de almacenamiento de
+                        presupuestos:
+                    </p>
+                    <h3 class="text-xl font-medium text-dark-text mb-4">Flujo de ahorro de cotizaciones</h3>
+                    <ol class="list-decimal list-inside text-dark-text-secondary space-y-2 ml-4">
+                        <li>Validación: datos de clientes validados mediante <span
+                                class="text-yellow-400 font-mono">validateCostumerSchema</span></li>
+                        <li>Comprobación de existencia: el sistema comprueba si el cliente existe mediante la búsqueda
+                            de correo electrónico</li>
+                        <li>Creación condicional: los nuevos clientes se crean solo si el correo electrónico no existe
+                        </li>
+                        <li>Asociación de cotizaciones: los datos de cotización están vinculados a la identificación del
+                            cliente</li>
+                    </ol>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Prevención de duplicados</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Árbol de decisión de registro de clientes
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Customer Registration Decision Tree.png"
+                            alt="Árbol de decisión de registro de clientes" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

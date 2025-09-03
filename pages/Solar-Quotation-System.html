@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de cotización solar - Documentación Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0d1117',
+                        'dark-sidebar': '#161b22',
+                        'dark-border': '#30363d',
+                        'dark-text': '#e6edf3',
+                        'dark-text-secondary': '#7d8590',
+                        'dark-hover': '#21262d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen bg-dark-bg text-dark-text overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <nav class="w-80 bg-dark-sidebar border-r border-dark-border overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-dark-text-secondary mb-6">
+                    Última indexación: 24 agosto 2025 (7ce658)
+                </div>
+
+                <div class="space-y-1">
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/index.html"
+                                class="block px-3 py-2 text-sm text-dark-text hover:bg-dark-hover rounded">
+                                Visión general
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/System-Architecture.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Descripción general de la arquitectura
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Solar-Quotation-System.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Sistema de cotización solar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Customer-Management.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Gestión de clientes
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/User-Interface.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Interfaz de usuario
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="ml-4 space-y-1">
+                            <a href="/pages/Contact-&-Communication.html"
+                                class="block px-3 py-2 text-sm text-dark-text-secondary hover:bg-dark-hover hover:text-dark-text rounded">
+                                Contacto y comunicación
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <h1 class="text-3xl font-bold text-dark-text mb-8">Sistema de cotización solar</h1>
+
+                <section class="mb-8">
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        Este documento cubre el motor de cotización de paneles solares central que calcula los
+                        requisitos del sistema y los
+                        precios en función de los datos de consumo de energía del cliente. El sistema maneja tanto
+                        cotizaciones estándar
+                        automatizadas como escenarios complejos que requieren una consulta personalizada.
+                    </p>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        Para obtener información sobre la administración de datos de clientes, consulte <a
+                            href="customer-management.html" class="text-blue-400 hover:text-blue-300">Administración de
+                            clientes</a>. Para conocer la funcionalidad del formulario de contacto, consulte <a
+                            href="contact-communication.html" class="text-blue-400 hover:text-blue-300">Contacto y
+                            comunicación</a>.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Descripción general del sistema</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema de cotización solar es la característica comercial principal que transforma los datos
+                        de consumo de
+                        energía del cliente en especificaciones y precios completos del sistema de paneles solares. El
+                        sistema valida los
+                        parámetros de entrada, realiza cálculos complejos y aplica reglas comerciales para determinar si
+                        proporcionar una
+                        cotización automatizada o redirigir a una consulta personalizada.
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/System Overview quoter.png" alt="Descripción general del sistema de cotización"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Lógica de cálculo del panel</h2>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Panel Calculation Logic.png" alt="Lógica de cálculo del panel"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        El sistema calcula la producción de paneles utilizando una fórmula fija que supone 5 horas de
+                        luz solar, 60 minutos
+                        por hora y una eficiencia del 85%. El recuento de paneles se determina dividiendo el consumo
+                        promedio por la
+                        capacidad de producción de paneles.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Algoritmo de selección de inversor</h2>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Inverter Selection Algorithm.png" alt="Algoritmo de selección de inversor"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                    <p class="text-dark-text-secondary leading-relaxed">
+                        El sistema busca en la matriz de la base de datos para encontrar el primer inversor con una
+                        capacidad mayor o igual
+                        al requisito calculado.
+                    </p>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Reglas de negocio de dimensionamiento de
+                        tuberías</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema aplica lógica escalonada para el dimensionamiento de tuberías en función del número
+                        de paneles
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Pipe Sizing Business Rules.png"
+                            alt="Reglas de negocio de dimensionamiento de tuberías" class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Reglas de negocio y clasificación de
+                        cotizaciones</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema aplica múltiples reglas comerciales para determinar si proporcionar una cotización
+                        automatizada estándar o
+                        redirigir a una consulta personalizada
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Standard vs Personalized Quote Decision Matrix.png"
+                            alt="Matriz de decisión de cotización estándar vs personalizada"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Gestión de datos</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema utiliza para obtener parámetros de configuración de la base de datos:
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Database Parameter Queries.png" alt="Consultas de parámetros de base de datos"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-2xl font-semibold text-dark-text mb-4">Panel de resumen en tiempo real</h2>
+                    <p class="text-dark-text-secondary leading-relaxed mb-4">
+                        El sistema proporciona actualizaciones en vivo a un panel de resumen a medida que los usuarios
+                        ingresan datos:
+                    </p>
+                    <div class="bg-dark-sidebar border border-dark-border rounded-lg p-6 mb-6">
+                        <img src="/img/Real-time Summary Panel.png" alt="Panel de resumen en tiempo real"
+                            class="w-full max-w-2xl mx-auto">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
